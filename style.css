@@ -1,0 +1,142 @@
+/* --- Base Styles --- */
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f0f2f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.container {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  width: 90%;
+  max-width: 500px;
+  /* Added for smooth transitions on animations */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+h1 {
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.input-container {
+  margin-bottom: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.input-container label {
+  font-weight: bold;
+  color: #555;
+}
+
+.input-container input {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+
+#start-button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 5px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#start-button:hover {
+  background-color: #0056b3;
+}
+
+/* Container for the timer digits */
+#timer-display {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 30px;
+}
+
+.timer-unit {
+  text-align: center;
+  width: 80px;
+}
+
+.timer-unit span {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #333;
+  /* Added for smooth animation */
+  transition: transform 0.2s ease-out, opacity 0.2s ease-out;
+}
+
+.timer-unit .label {
+  font-size: 0.9rem;
+  color: #777;
+  margin-top: 5px;
+}
+
+/* Message shown when timer is complete */
+#message {
+  margin-top: 20px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #28a745;
+  display: none; /* Hidden by default */
+}
+
+/* --- Optional Enhancements: Animations --- */
+
+/* 1. Animation for when the timer finishes */
+@keyframes flash {
+  0%,
+  100% {
+    background-color: #ffffff;
+    transform: scale(1);
+  }
+  50% {
+    /* A light green "success" flash */
+    background-color: #d4edda;
+    transform: scale(1.02);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  }
+}
+
+/* This class is added by JavaScript when the timer finishes */
+.container.finished {
+  /* Run the 'flash' animation 3 times over 1 second each */
+  animation: flash 1s ease-in-out 3;
+}
+
+/* 2. Animation for the "ticking" seconds */
+@keyframes tick {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2); /* Pop effect */
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* This class is added and removed by JavaScript every second */
+.timer-unit #seconds.ticking {
+  animation: tick 0.3s ease-out;
+}
